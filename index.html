@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>High Stakes: Mind Gamble</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app pressure-neutral">
+      <div class="vignette"></div>
+      <header class="top-bar">
+        <h1>High Stakes: Mind Gamble</h1>
+        <div class="round-pill" id="roundPill">Round 1</div>
+      </header>
+
+      <main class="table-wrap">
+        <section class="opponent-zone" id="opponentZone">
+          <div class="identity">
+            <span class="label">Opponent</span>
+            <h2>Dealer Zero</h2>
+            <p class="ai-mood" id="aiMood">Balanced</p>
+          </div>
+          <div class="score" id="aiScore">100</div>
+          <div class="card-slot hidden-card" id="aiSlot"></div>
+          <div class="bet-chip ai-chip" id="aiChip">0</div>
+        </section>
+
+        <section class="center-zone">
+          <div class="spotlight"></div>
+          <div class="pot" id="pot">Pot: 0</div>
+          <div class="phase-banner" id="phaseBanner">Press Start</div>
+          <div class="log" id="log"></div>
+          <div class="controls" id="controls">
+            <button id="startBtn" class="btn btn-gold">Start Duel</button>
+            <div class="bet-controls hidden" id="betControls">
+              <label for="betRange">Your Bet: <span id="betValue">5</span></label>
+              <input id="betRange" type="range" min="1" max="20" value="5" />
+              <button id="betBtn" class="btn btn-red">Lock Bet</button>
+            </div>
+            <button id="nextBtn" class="btn btn-gold hidden">Next Round</button>
+            <button id="restartBtn" class="btn btn-red hidden">Restart</button>
+          </div>
+        </section>
+
+        <section class="player-zone">
+          <div class="identity">
+            <span class="label">You</span>
+            <h2>Mind Gambler</h2>
+          </div>
+          <div class="score" id="playerScore">100</div>
+          <div class="card-slot" id="playerSlot"></div>
+          <div class="bet-chip player-chip" id="playerChip">0</div>
+        </section>
+      </main>
+
+      <section class="hand-wrap">
+        <h3>Your Hand</h3>
+        <div id="playerHand" class="hand"></div>
+        <p class="hint" id="hint">Bet first, then play your card.</p>
+      </section>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

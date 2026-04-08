@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mind Gamble Tests</title>
+  </head>
+  <body>
+    <h1>Mind Gamble Test Runner</h1>
+    <pre id="out">Running...</pre>
+    <script type="module">
+      import { runTests } from "./game/tests.js";
+      const out = document.getElementById("out");
+      try {
+        const result = runTests();
+        out.textContent = result;
+      } catch (error) {
+        out.textContent = `Test failed: ${error.message}`;
+      }
+    </script>
+  </body>
+</html>
